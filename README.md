@@ -58,33 +58,6 @@ The project uses the `HousePrices.csv` dataset, containing 546 records of reside
 | `prefer` | Preferred area indicator |
 | `price` | Target variable (house price) |
 
-## 📈 Data Analysis & Dashboard
-
-The project includes visual analysis of house prices and property characteristics.
-
-### Dashboard Pages
-
-Add your generated dashboard images to the `screenshots/` directory and use these previews:
-
-**1. House Price Data Analysis Dashboard**
-
-![House Price Analysis Dashboard](screenshots/00_house_price_data_analysis_dashboard.png)
-
-**2. Property Market Overview**
-
-![Property Market Overview](screenshots/07_property_market_overview.png)
-
-**3. Feature Relationship Analysis**
-
-![Feature Relationship Analysis](screenshots/08_feature_relationship_analysis.png)
-
-**4. Facilities Price Comparison**
-
-![Facilities Price Comparison](screenshots/09_data_quality_outlier_review.png)
-
-**5. Data Quality & Outlier Review**
-
-![Data Quality and Outlier Review](screenshots/10_data_quality_outlier_review.png)
 
 ## 🤖 Machine Learning Models
 
