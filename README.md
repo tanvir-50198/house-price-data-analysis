@@ -1,218 +1,215 @@
-# 🏡 HousePrice AI — House Price Prediction & Data Analysis
+# 🌾 Crop Recommendation System
 
-An end-to-end **House Price Prediction and Data Analysis** project developed using Python and Machine Learning. This project performs data analysis, explores important property features, compares multiple regression algorithms, and predicts house prices through an interactive Streamlit dashboard.
+An AI-powered crop recommendation web application that helps users identify suitable crops based on soil properties, climate conditions, water availability, nutrient levels, and crop-growing schedules.
 
-## 🚀 Project Overview
+The application uses a trained machine learning classification model to rank suitable crops and display prediction confidence. It is built with Python and Streamlit.
 
-HousePrice AI analyzes property-related data and uses machine learning algorithms to estimate house prices based on different property characteristics.
+## 🚀 Live Demo
 
-The project includes:
-- Exploratory Data Analysis (EDA)
-- Data preprocessing and feature engineering
-- Data visualization and statistical analysis
-- Machine learning model comparison
-- House price prediction
-- Interactive Streamlit dashboard
+[Open the Crop Recommendation System](https://crop-recommendation-system198.streamlit.app/)
 
-## ✨ Key Features
+## ✨ Features
 
-- **Interactive Dashboard:** User-friendly web interface built with Streamlit.
-- **House Price Prediction:** Predict prices using 11 property features.
-- **Exploratory Data Analysis:** Understand dataset patterns and relationships.
-- **Data Visualization:** Explore price distributions, correlations, and feature comparisons.
-- **Model Comparison:** Compare four regression algorithms.
-- **Model Evaluation:** Evaluate models using MAE, RMSE, and R².
-- **Automatic Model Training:** Train and save the selected model automatically when the application starts for the first time.
+- **AI-based crop recommendation:** Predicts suitable crops from field and environmental conditions.
+- **Ranked recommendations:** Displays the best-matching crop and alternative recommendations with confidence scores.
+- **Interactive field inputs:** Collects soil, climate, nutrient, water, and crop-calendar information.
+- **Quick-start presets:** Includes example field configurations that users can load and modify.
+- **Batch prediction:** Upload a CSV containing multiple field records and generate recommendations in one run.
+- **CSV template and export:** Download a template for batch input and export prediction results.
+- **Prediction history:** Review recommendations made during the current app session and export the history.
+- **Input validation:** Reports missing columns, invalid numeric values, and previously unseen categorical values.
+- **Feedback form:** Allows users to submit feedback, which is saved locally by the application.
+
+## 🧠 Machine Learning
+
+The project includes a model-training and evaluation notebook: `crop_recommendation_new_dataset.ipynb`.
+
+### Dataset
+
+- Dataset file: `Crop_Dataset.csv`
+- Records: **57,000**
+- Original columns: **23**
+- Target column: `CROPS`
+- Model input features: **13**
+
+The notebook removes nine columns identified in the notebook as leakage/reference-limit columns:
+
+`TYPE_OF_CROP`, `SOIL_PH_HIGH`, `CROPDURATION_MAX`, `MAX_TEMP`, `WATERREQUIRED_MAX`, `RELATIVE_HUMIDITY_MAX`, `N_MAX`, `P_MAX`, `K_MAX`.
+
+### Input features
+
+The model uses the following 13 features:
+
+| Feature | Type | Description |
+|---|---|---|
+| `SOIL` | Categorical | Soil type |
+| `SEASON` | Categorical | Growing season |
+| `SOWN` | Categorical | Sowing month |
+| `HARVESTED` | Categorical | Harvest month |
+| `WATER_SOURCE` | Categorical | Irrigation or rain-fed water source |
+| `SOIL_PH` | Numerical | Soil pH |
+| `CROPDURATION` | Numerical | Crop duration in days |
+| `TEMP` | Numerical | Temperature |
+| `WATERREQUIRED` | Numerical | Water requirement/availability value used by the dataset |
+| `RELATIVE_HUMIDITY` | Numerical | Relative humidity |
+| `N` | Numerical | Nitrogen |
+| `P` | Numerical | Phosphorus |
+| `K` | Numerical | Potassium |
+
+### Preprocessing and training
+
+The notebook uses a `ColumnTransformer` inside scikit-learn pipelines:
+
+- `StandardScaler` for numerical features.
+- `OneHotEncoder` for categorical features.
+- `LabelEncoder` for the target labels.
+- An 80/20 stratified train-test split with `random_state=42`.
+- Five-fold cross-validation for model evaluation.
+
+### Model comparison
+
+The notebook compares nine classification algorithms. According to the included `model_comparison_results.csv`, **Random Forest** achieved the highest final score and was selected as the best model.
+
+| Model | Accuracy | Macro F1 | Final rank |
+|---|---:|---:|---:|
+| Random Forest | 99.99% | 99.99% | 1 |
+| XGBoost | 99.99% | 99.99% | 2 |
+| Hist Gradient Boosting | 99.96% | 99.96% | 3 |
+| Extra Trees | 99.89% | 99.89% | 4 |
+| Decision Tree | 99.89% | 99.89% | 5 |
+| SVM | 99.48% | 99.48% | 6 |
+| Logistic Regression | 99.46% | 99.46% | 7 |
+| KNN | 98.98% | 98.98% | 8 |
+| Gaussian Naive Bayes | 96.43% | 96.61% | 9 |
+
+*These are the evaluation values recorded in the project's model comparison CSV. Results depend on the dataset and evaluation setup; they do not guarantee the same performance on real-world farms or unseen conditions.*
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| Pandas | Data manipulation and analysis |
-| NumPy | Numerical operations |
-| Scikit-learn | Machine learning and preprocessing |
-| Streamlit | Interactive web dashboard |
-| Plotly | Interactive visualizations |
-| Matplotlib / Seaborn | Data visualization and analysis |
-| Joblib | Saving and loading trained models |
+- **Language:** Python
+- **Web application:** Streamlit
+- **Data processing:** Pandas, NumPy
+- **Machine learning:** Scikit-learn, XGBoost
+- **Model persistence:** Joblib / Pickle
+- **Visualization:** Streamlit charts and data tables
+- **Development:** Jupyter Notebook
 
-## 📊 Dataset Information
+## 📁 Project Structure
 
-The project uses the `HousePrices.csv` dataset, containing 546 records of residential properties.
-
-### Dataset Features
-
-| Feature | Description |
-|---|---|
-| `lotsize` | Property lot size |
-| `bedrooms` | Number of bedrooms |
-| `bathrooms` | Number of bathrooms |
-| `stories` | Number of stories |
-| `garage` | Garage capacity |
-| `driveway` | Driveway availability |
-| `recreation` | Recreation room availability |
-| `fullbase` | Full basement availability |
-| `gasheat` | Gas heating availability |
-| `aircon` | Air conditioning availability |
-| `prefer` | Preferred area indicator |
-| `price` | Target variable (house price) |
-
-## 📈 Data Analysis & Dashboard
-
-The project includes visual analysis of house prices and property characteristics.
-
-### Dashboard Pages
-
-Add your generated dashboard images to the `screenshots/` directory and use these previews:
-
-**1. House Price Data Analysis Dashboard**
-
-![House Price Analysis Dashboard](screenshots/00_house_price_data_analysis_dashboard.png)
-
-**2. Property Market Overview**
-
-![Property Market Overview](screenshots/07_property_market_overview.png)
-
-**3. Feature Relationship Analysis**
-
-![Feature Relationship Analysis](screenshots/08_feature_relationship_analysis.png)
-
-**4. Facilities Price Comparison**
-
-![Facilities Price Comparison](screenshots/09_data_quality_outlier_review.png)
-
-**5. Data Quality & Outlier Review**
-
-![Data Quality and Outlier Review](screenshots/10_data_quality_outlier_review.png)
-
-## 🤖 Machine Learning Models
-
-Four regression algorithms are implemented and compared:
-
-1. Linear Regression
-2. Random Forest Regressor
-3. Extra Trees Regressor
-4. Gradient Boosting Regressor
-
-### Model Development Workflow
-
-1. Load the dataset using Pandas.
-2. Handle missing and invalid target values.
-3. Separate input features and target variable.
-4. Split the dataset into 80% training and 20% testing data.
-5. Apply preprocessing using Scikit-learn pipelines.
-6. Perform 5-fold cross-validation.
-7. Compare models using RMSE.
-8. Select the model with the lowest cross-validation RMSE.
-9. Evaluate the selected model using test data.
-10. Save the trained model and evaluation results.
-
-### Model Evaluation Metrics
-
-- **MAE:** Mean Absolute Error
-- **RMSE:** Root Mean Squared Error
-- **R² Score:** Coefficient of Determination
-
-The application displays the selected model and its evaluation results in the Model Performance section.
-
-
-## ⚙️ Installation & Setup
-
-Follow these steps to run the project locally.
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/house-price-prediction-python.git
+```text
+Crop-Recommendation-System/
+│
+├── app.py
+├── Crop_Dataset.csv
+├── crop_recommendation_new_dataset.ipynb
+├── best_crop_model.pkl
+├── crop_label_encoder.pkl
+├── model_comparison_results.csv
+├── requirements.txt
+│
+├── model/
+│   ├── model.pkl
+│   ├── minmaxscaler.pkl
+│   └── standscaler.pkl
+│
+├── static/
+│   └── img.jpg
+│
+└── templates/
+    └── index.html
 ```
 
-### 2. Navigate to the Project Directory
+The Streamlit application loads `best_crop_model.pkl` and `crop_label_encoder.pkl` from the same directory as `app.py`.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
-cd house-price-prediction-python
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd Crop-Recommendation-System
 ```
 
-### 3. Create a Virtual Environment
+### 2. Create a virtual environment (recommended)
+
+**Windows:**
 
 ```bash
 python -m venv venv
+venv\Scripts\activate
 ```
 
-### 4. Activate the Virtual Environment
+**macOS / Linux:**
 
-**Windows PowerShell:**
-
-```powershell
-.\venv\Scripts\Activate.ps1
+```bash
+python3 -m venv venv
+source venv/bin/activate
 ```
 
-If PowerShell blocks activation:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
-```
-
-### 5. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Application
+### 4. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+The application will open in your browser. If it does not open automatically, visit:
 
-**Optional:** Train the machine learning models separately:
-
-```bash
-python train_model.py
+```text
+http://localhost:8501
 ```
 
-## 🖥️ Application Sections
+> Make sure `best_crop_model.pkl` and `crop_label_encoder.pkl` are present beside `app.py` before starting the application.
 
-The Streamlit application contains three main sections:
+## 📄 Batch Prediction CSV Format
 
-| Section | Description |
+For batch predictions, upload a CSV file containing all 13 model input columns listed in the **Input features** section.
+
+The application provides a downloadable CSV template from the Batch page. Use that template to avoid column-name or formatting issues.
+
+- Maximum upload size: **10 MB**
+- Rows with missing or non-numeric numerical values are skipped and reported.
+- Unseen categorical values are reported because predictions for those rows may be less reliable.
+- Results can be downloaded as a CSV file.
+
+## 📊 Model Artifacts
+
+| File | Purpose |
 |---|---|
-| Price Prediction | Enter property information and predict house prices |
-| Dataset Insights | Explore dataset statistics and visualizations |
-| Model Performance | View model comparison and evaluation metrics |
+| `best_crop_model.pkl` | Selected trained machine learning pipeline |
+| `crop_label_encoder.pkl` | Encodes and decodes crop target labels |
+| `model_comparison_results.csv` | Evaluation and ranking results for compared models |
+| `model/` | Additional model and scaler artifacts included in the repository |
 
-## 🎯 Learning Outcomes
+## ⚠️ Limitations
 
-Through this project, I gained practical experience in:
-
-- Python-based data analysis
-- Data preprocessing and feature engineering
-- Exploratory Data Analysis (EDA)
-- Statistical data visualization
-- Regression-based machine learning
-- Model comparison and evaluation
-- Building interactive dashboards using Streamlit
-- Developing an end-to-end machine learning application
+- Recommendations are based on patterns learned from the available dataset.
+- Prediction confidence is a model score, not a guarantee of crop success or a calibrated probability of agricultural yield.
+- Actual crop suitability can also depend on local weather, pests, disease, farming practices, seed varieties, and other factors not represented in the model inputs.
+- Use the recommendations as decision-support information, not as a replacement for local agricultural or soil-testing advice.
+- Prediction history is maintained for the current Streamlit session and is cleared when the page is reloaded.
+- Feedback is saved to a local `feedback.json` file where the application is running. On hosted platforms, local file persistence may not be permanent.
 
 ## 🔮 Future Improvements
 
-- Integrate larger and more recent housing datasets.
-- Add location-based house price prediction.
-- Improve model performance through hyperparameter tuning.
-- Deploy the application online.
-- Add more advanced machine learning algorithms.
+- Add location-aware recommendations using regional weather and soil data.
+- Integrate live weather information.
+- Add explainability to show which field factors influence a recommendation.
+- Improve validation using independent, real-world agricultural datasets.
+- Add persistent user accounts and prediction history.
 
 ## 👨‍💻 Author
 
 **Abdur Rahman Tanvir**
 
-Computer Science & Engineering Student
-
-- GitHub: [YOUR_GITHUB_PROFILE](https://github.com/YOUR_USERNAME)
+- GitHub: [tanvir-50198](https://github.com/tanvir-50198)
+- LinkedIn: [Tanvir Rahman](https://www.linkedin.com/in/tanvir-rahman-698328335/)
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+⭐ If you find this project useful, consider giving the repository a star.
